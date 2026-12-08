@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA 6 PC & Console FPS Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0b2e 0%, #3b145b 50%, #ff4b8b 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background: rgba(18, 10, 31, 0.9);
+            border: 1px solid rgba(255, 75, 139, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            margin-top: 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #ff7eb3, #ff758c, #ffd166);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .ad-space {
+            width: 100%;
+            min-height: 60px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #f8fafc;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #4c1d95;
+            background-color: #1e1b4b;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #ff4b8b, #ff8e53);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.02);
+        }
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 5px solid #10b981;
+            text-align: center;
+        }
+        .fps-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #34d399;
+            margin: 10px 0;
+        }
+        .settings-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: #ff4b8b;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .desc {
+            font-size: 14px;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>GTA 6 Performance & FPS Calculator</h1>
+        <p class="subtitle">Check how well your PC or Console can run Grand Theft Auto VI</p>
+
+        <!-- حطي كود إعلان Adsterra هنا الفوق -->
+        <div class="ad-space">
+            
+        </div>
+
+        <div class="form-group">
+            <label for="platform">Select Your Platform / GPU Tier:</label>
+            <select id="platform">
+                <option value="low">Entry PC (GTX 1650 / RX 580 or older)</option>
+                <option value="mid" selected>Mid-Range PC (RTX 3060 / RX 6600 XT)</option>
+                <option value="high">High-End PC (RTX 4070 / RX 7800 XT)</option>
+                <option value="ultra">Ultra PC (RTX 4080 / RTX 4090 / 5080)</option>
+                <option value="ps5">PlayStation 5 / Xbox Series X</option>
+                <option value="ps5pro">PlayStation 5 Pro</option>
+                <option value="xss">Xbox Series S</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="ram">System RAM (For PC):</label>
+            <select id="ram">
+                <option value="8">8 GB RAM</option>
+                <option value="16" selected>16 GB RAM</option>
+                <option value="32">32 GB+ RAM</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="resolution">Target Resolution:</label>
+            <select id="resolution">
+                <option value="1080p" selected>1080p (Full HD)</option>
+                <option value="1440p">1440p (2K QHD)</option>
+                <option value="4k">2160p (4K Ultra HD)</option>
+            </select>
+        </div>
+
+        <button onclick="calculateGTA6()">Test My Setup Now</button>
+
+        <div class="result-box" id="resultBox">
+            <div class="settings-badge" id="settingsBadge">RECOMMENDED: HIGH</div>
+            <div class="fps-number" id="fpsResult">60+ FPS</div>
+            <p class="desc" id="resultDesc">Your setup is ready for Vice City!</p>
+        </div>
+
+        <!-- حطي كود إعلان Adsterra هنا لتحت -->
+        <div class="ad-space">
+            
+        </div>
+    </div>
+
+    <script>
+        function calculateGTA6() {
+            const platform = document.getElementById('platform').value;
+            const ram = parseInt(document.getElementById('ram').value);
+            const res = document.getElementById('resolution').value;
+            
+            let fps = 60;
+            let settings = "MEDIUM - HIGH";
+            let desc = "Your system can run GTA 6 smoothly with balanced settings.";
+            let color = "#34d399";
+
+            if (platform === 'ps5') {
+                fps = 30;
+                settings = "CONSOLE FIDELITY MODE";
+                desc = "PlayStation 5 & Xbox Series X are optimized for stable 30 FPS (or 60 FPS Performance Mode with dynamic resolution).";
+            } else if (platform === 'ps5pro') {
+                fps = 60;
+                settings = "PS5 PRO ENHANCED";
+                desc = "Great choice! PS5 Pro supports PSSR upscaling for smooth 60 FPS gameplay in Vice City.";
+            } else if (platform === 'xss') {
+                fps = 30;
+                settings = "CONSOLE LITE MODE";
+                desc = "Xbox Series S will run GTA 6 at 30 FPS with scaled resolution.";
+            } else {
+                // PC Calculations
+                let baseScore = 0;
+                if (platform === 'low') baseScore = 35;
+                if (platform === 'mid') baseScore = 65;
+                if (platform === 'high') baseScore = 95;
+                if (platform === 'ultra') baseScore = 130;
+
+                if (res === '1440p') baseScore *= 0.75;
+                if (res === '4k') baseScore *= 0.50;
+
+                if (ram === 8) baseScore *= 0.65;
+                if (ram === 32) baseScore *= 1.05;
+
+                fps = Math.round(baseScore);
+
+                if (fps < 30) {
+                    settings = "LOW / UPGRADE NEEDED";
+                    color = "#f87171";
+                    desc = "You may experience lag or stuttering. Consider upgrading to at least 16GB RAM and an RTX 3060 or equivalent.";
+                } else if (fps < 55) {
+                    settings = "LOW - MEDIUM (DLSS/FSR ON)";
+                    color = "#fbbf24";
+                    desc = "Playable experience! Make sure to enable DLSS or FSR upscaling for smoother frame rates.";
+                } else if (fps < 85) {
+                    settings = "HIGH SETTINGS";
+                    color = "#34d399";
+                    desc = "Awesome! Your PC meets the recommended specs to enjoy GTA 6 with great graphics.";
+                } else {
+                    settings = "ULTRA + RAY TRACING";
+                    color = "#60a5fa";
+                    desc = "Beast mode! Your PC can max out GTA 6 graphics with Ray Tracing enabled.";
+                }
+            }
+
+            document.getElementById('fpsResult').innerText = fps + " FPS";
+            document.getElementById('fpsResult').style.color = color;
+            document.getElementById('settingsBadge').innerText = settings;
+            document.getElementById('resultDesc').innerText = desc;
+            document.getElementById('resultBox').style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
